@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Character Display Area -->
+        <div class="character-section">
+            <div class="character-container">
+                <div class="character-wrapper" id="characterWrapper">
+                    <img src="{{ url_for('static', filename='images/anime_character.png') }}" 
+                         alt="Anime Assistant" 
+                         id="characterImage" 
+                         class="character-image emotion-neutral">
+                    
+                    <!-- Emotion Indicators -->
+                    <div class="emotion-effects" id="emotionEffects">
+                        <div class="sparkles"></div>
+                        <div class="heart-bubbles"></div>
+                        <div class="sweat-drops"></div>
+                    </div>
+                    
+                    <!-- Character Status -->
+                    <div class="character-status" id="characterStatus">
+                        <div class="status-bubble">
+                            <span id="statusText">Ready to chat! 💫</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Character Info Panel -->
+            <div class="info-panel">
+                <h2 class="character-name">Aria</h2>
+                <p class="character-description">Your cheerful AI assistant!</p>
+                <div class="mood-indicator">
+                    <span class="mood-label">Current Mood:</span>
+                    <span class="mood-value" id="currentMood">Happy 😊</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="chat-section">
+            <div class="chat-header">
+                <h3>Chat with Aria</h3>
+                <div class="header-controls">
+                    <button id="clearMemoryBtn" class="control-btn" title="Clear Chat History">
+                        🗑️
+                    </button>
+                    <button id="voiceToggleBtn" class="control-btn voice-btn" title="Toggle Voice Input">
+                        🎤
+                    </button>
+                    <button id="ttsToggleBtn" class="control-btn tts-btn active" title="Toggle Text-to-Speech">
+                        🔊
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">🌟</div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                Hello! I'm Aria, your friendly AI assistant! I'm so excited to chat with you today! ✨
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" 
+                           id="messageInput" 
+                           placeholder="Type your message here... or use the microphone!" 
+                           autocomplete="off">
+                    <button id="sendButton" class="send-btn">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+                
+                <!-- Voice Recognition Indicator -->
+                <div class="voice-indicator" id="voiceIndicator">
+                    <div class="voice-wave">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <span class="voice-text">Listening...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="loading-text">Aria is thinking...</div>
+        </div>
+    </div>
+
+    <!-- Floating Particles Background -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

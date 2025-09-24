@@ -1,0 +1,19 @@
+{
+  "conversations": [
+    {
+      "timestamp": "2025-09-24T04:34:09.400479",
+      "user_input": "Hello! How are you today?",
+      "ai_response": "Hello there! I'm so happy to see you! How can I help you today? ✨",
+      "emotion": "neutral",
+      "id": 0
+    },
+    {
+      "timestamp": "2025-09-24T04:34:26.301841",
+      "user_input": "HELLO",
+      "ai_response": "Hello! I'm feeling extra cheerful today! What would you like to talk about?",
+      "emotion": "neutral",
+      "id": 1
+    }
+  ],
+  "user_preferences": {}
+}
