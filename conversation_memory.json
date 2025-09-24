@@ -69,6 +69,13 @@
       "ai_response": "Hi! Welcome back! I've been waiting to chat with you! What's on your mind?",
       "emotion": "happy",
       "id": 9
+    },
+    {
+      "timestamp": "2025-09-24T05:44:45.440625",
+      "user_input": "HEELO",
+      "ai_response": "What would you like to talk about or work on together?",
+      "emotion": "neutral",
+      "id": 10
     }
   ],
   "user_preferences": {}
