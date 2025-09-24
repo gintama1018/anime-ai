@@ -6,12 +6,14 @@ class AnimeAIAssistant {
         this.synthesis = window.speechSynthesis;
         this.currentEmotion = 'neutral';
         
-        this.init();
-        this.setupEventListeners();
-        this.setupSpeechRecognition();
-        this.createParticles();
+        // Live2D properties
+        this.live2dModel = null;
+        this.pixiApp = null;
+        this.isLive2DLoaded = false;
+        this.currentMotion = null;
+        this.isLipSyncing = false;
         
-        // Store commonly used elements
+        // Store commonly used elements FIRST before calling any methods
         this.elements = {
             messageInput: document.getElementById('messageInput'),
             sendButton: document.getElementById('sendButton'),
@@ -24,8 +26,17 @@ class AnimeAIAssistant {
             emotionEffects: document.getElementById('emotionEffects'),
             voiceToggleBtn: document.getElementById('voiceToggleBtn'),
             ttsToggleBtn: document.getElementById('ttsToggleBtn'),
-            clearMemoryBtn: document.getElementById('clearMemoryBtn')
+            clearMemoryBtn: document.getElementById('clearMemoryBtn'),
+            live2dContainer: document.getElementById('live2dContainer'),
+            live2dCanvas: document.getElementById('live2dCanvas')
         };
+        
+        // Now initialize methods that depend on this.elements
+        this.init();
+        this.setupEventListeners();
+        this.setupSpeechRecognition();
+        this.createParticles();
+        this.initLive2D();
     }
 
     init() {
@@ -48,6 +59,11 @@ class AnimeAIAssistant {
         // Character interaction
         document.getElementById('characterImage').addEventListener('click', () => {
             this.playCharacterAnimation();
+        });
+        
+        // Live2D container interaction (added dynamically in initLive2D)
+        document.getElementById('live2dContainer').addEventListener('click', () => {
+            this.playRandomMotion();
         });
     }
 
@@ -225,6 +241,15 @@ class AnimeAIAssistant {
         if (femaleVoice) {
             utterance.voice = femaleVoice;
         }
+
+        // Start Live2D lip-sync animation
+        utterance.onstart = () => {
+            this.startLipSync(text);
+        };
+
+        utterance.onend = () => {
+            this.isLipSyncing = false;
+        };
 
         this.synthesis.speak(utterance);
     }
@@ -446,6 +471,204 @@ class AnimeAIAssistant {
             `;
             particleContainer.appendChild(particle);
         }
+    }
+
+    // Live2D Methods
+    async initLive2D() {
+        console.log('🎮 Initializing Live2D system...');
+        
+        // Wait for libraries to load with retry mechanism
+        await this.waitForLive2DDependencies();
+        
+        try {
+            // Check if Live2D dependencies are loaded
+            if (typeof PIXI === 'undefined' || typeof PIXI.live2d === 'undefined') {
+                console.warn('Live2D dependencies not loaded, falling back to static image');
+                this.fallbackToStaticImage();
+                return;
+            }
+            
+            // Create PIXI application
+            const canvas = this.elements.live2dCanvas;
+            if (!canvas) {
+                throw new Error('Live2D canvas element not found');
+            }
+            
+            this.pixiApp = new PIXI.Application({
+                view: canvas,
+                width: 300,
+                height: 400,
+                backgroundColor: 0x000000,
+                backgroundAlpha: 0,
+                antialias: true,
+                resolution: window.devicePixelRatio || 1,
+                autoDensity: true
+            });
+
+            // Load Live2D model
+            await this.loadLive2DModel();
+            
+            console.log('✨ Live2D system initialized successfully!');
+            
+        } catch (error) {
+            console.error('Failed to initialize Live2D:', error);
+            this.fallbackToStaticImage();
+        }
+    }
+
+    async waitForLive2DDependencies(maxRetries = 10, delay = 500) {
+        for (let i = 0; i < maxRetries; i++) {
+            if (typeof PIXI !== 'undefined' && typeof PIXI.live2d !== 'undefined') {
+                return true;
+            }
+            await new Promise(resolve => setTimeout(resolve, delay));
+        }
+        
+        console.warn('Live2D dependencies failed to load after retries');
+        return false;
+    }
+
+    async loadLive2DModel() {
+        try {
+            console.log('📱 Loading Hiyori Live2D model...');
+            
+            // Load the Live2D model
+            this.live2dModel = await PIXI.live2d.Live2DModel.from('/static/live2d/Hiyori/Hiyori.model3.json');
+            
+            if (!this.live2dModel) {
+                throw new Error('Failed to load Live2D model');
+            }
+
+            // Configure model
+            this.live2dModel.anchor.set(0.5, 0.5);
+            this.live2dModel.x = this.pixiApp.screen.width / 2;
+            this.live2dModel.y = this.pixiApp.screen.height / 2;
+            
+            // Scale to fit
+            const scale = Math.min(
+                this.pixiApp.screen.width / this.live2dModel.width,
+                this.pixiApp.screen.height / this.live2dModel.height
+            ) * 0.8;
+            this.live2dModel.scale.set(scale);
+
+            // Add to stage
+            this.pixiApp.stage.addChild(this.live2dModel);
+            
+            // Enable interaction
+            this.live2dModel.interactive = true;
+            this.live2dModel.buttonMode = true;
+            this.live2dModel.on('pointerdown', () => this.playRandomMotion());
+
+            // Start idle motion
+            this.startIdleAnimation();
+            
+            this.isLive2DLoaded = true;
+            console.log('✅ Hiyori model loaded successfully!');
+            
+        } catch (error) {
+            console.error('Failed to load Live2D model:', error);
+            throw error;
+        }
+    }
+
+    fallbackToStaticImage() {
+        console.log('📸 Falling back to static image');
+        this.elements.live2dContainer.style.display = 'none';
+        this.elements.characterImage.style.display = 'block';
+        this.isLive2DLoaded = false;
+    }
+
+    startIdleAnimation() {
+        if (!this.isLive2DLoaded || !this.live2dModel) return;
+        
+        // Play random idle motion
+        const idleMotions = ['Idle'];
+        const randomMotion = idleMotions[Math.floor(Math.random() * idleMotions.length)];
+        this.live2dModel.motion(randomMotion);
+    }
+
+    playRandomMotion() {
+        if (!this.isLive2DLoaded || !this.live2dModel) return;
+        
+        // Play interaction motion
+        this.live2dModel.motion('TapBody');
+        this.showMessage('ai', "You touched me! That tickles! 😊");
+    }
+
+    playEmotionAnimation(emotion) {
+        if (!this.isLive2DLoaded || !this.live2dModel) {
+            // Fallback to CSS animation for static image
+            this.updateStaticImageEmotion(emotion);
+            return;
+        }
+
+        // Update Live2D container emotion class
+        this.elements.live2dContainer.className = `live2d-container emotion-${emotion}`;
+
+        // Play appropriate motion based on emotion
+        const emotionMotions = {
+            'happy': 'Idle',
+            'sad': 'Idle', 
+            'angry': 'Idle',
+            'surprised': 'TapBody',
+            'worried': 'Idle',
+            'confused': 'Idle',
+            'neutral': 'Idle'
+        };
+
+        const motion = emotionMotions[emotion] || 'Idle';
+        try {
+            this.live2dModel.motion(motion);
+        } catch (error) {
+            console.warn('Failed to play emotion motion:', error);
+        }
+    }
+
+    updateStaticImageEmotion(emotion) {
+        // Update static image emotion classes as fallback
+        this.elements.characterImage.className = `character-image emotion-${emotion} fallback-image`;
+    }
+
+    startLipSync(text) {
+        if (!this.isLive2DLoaded || !this.live2dModel) return;
+        
+        this.isLipSyncing = true;
+        
+        // Simple lip sync simulation
+        const duration = text.length * 50; // Approximate speaking time
+        const lipSyncInterval = setInterval(() => {
+            if (!this.isLipSyncing) {
+                clearInterval(lipSyncInterval);
+                return;
+            }
+            
+            // Random lip movement
+            const openness = Math.random() * 0.8;
+            try {
+                this.live2dModel.internalModel.coreModel.setParameterValueByIndex(
+                    this.live2dModel.internalModel.coreModel.getParameterIndex('ParamMouthOpenY'),
+                    openness
+                );
+            } catch (error) {
+                // Silently handle parameter access errors
+            }
+        }, 100);
+
+        // Stop lip sync after duration
+        setTimeout(() => {
+            this.isLipSyncing = false;
+            clearInterval(lipSyncInterval);
+            
+            // Reset mouth to closed
+            try {
+                this.live2dModel.internalModel.coreModel.setParameterValueByIndex(
+                    this.live2dModel.internalModel.coreModel.getParameterIndex('ParamMouthOpenY'),
+                    0
+                );
+            } catch (error) {
+                // Silently handle parameter access errors
+            }
+        }, duration);
     }
 }
 

@@ -291,6 +291,27 @@ def clear_memory():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@app.route('/api/test-live2d')
+def test_live2d():
+    """Test endpoint to check Live2D files"""
+    live2d_path = 'static/live2d/Hiyori'
+    
+    files_check = {
+        'model_file': os.path.exists(f'{live2d_path}/Hiyori.model3.json'),
+        'moc_file': os.path.exists(f'{live2d_path}/Hiyori.moc3'),
+        'texture_files': [
+            os.path.exists(f'{live2d_path}/Hiyori.2048/texture_00.png'),
+            os.path.exists(f'{live2d_path}/Hiyori.2048/texture_01.png')
+        ],
+        'motion_files_count': len([f for f in os.listdir(f'{live2d_path}/motions') if f.endswith('.motion3.json')]) if os.path.exists(f'{live2d_path}/motions') else 0
+    }
+    
+    return jsonify({
+        'live2d_status': 'files_checked',
+        'files_check': files_check,
+        'timestamp': datetime.datetime.now().isoformat()
+    })
+
 if __name__ == '__main__':
     # Create templates directory if it doesn't exist
     os.makedirs('templates', exist_ok=True)

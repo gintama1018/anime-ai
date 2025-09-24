@@ -8,6 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Live2D Dependencies -->
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.x/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/index.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -15,10 +20,17 @@
         <div class="character-section">
             <div class="character-container">
                 <div class="character-wrapper" id="characterWrapper">
+                    <!-- Live2D Canvas Container -->
+                    <div id="live2dContainer" class="live2d-container">
+                        <canvas id="live2dCanvas" class="live2d-canvas"></canvas>
+                    </div>
+                    
+                    <!-- Fallback static image (hidden by default) -->
                     <img src="{{ url_for('static', filename='images/anime_character.png') }}" 
                          alt="Anime Assistant" 
                          id="characterImage" 
-                         class="character-image emotion-neutral">
+                         class="character-image emotion-neutral fallback-image" 
+                         style="display: none;">
                     
                     <!-- Emotion Indicators -->
                     <div class="emotion-effects" id="emotionEffects">

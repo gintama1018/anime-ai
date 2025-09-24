@@ -13,6 +13,62 @@
       "ai_response": "Hello! I'm feeling extra cheerful today! What would you like to talk about?",
       "emotion": "neutral",
       "id": 1
+    },
+    {
+      "timestamp": "2025-09-24T04:46:31.167832",
+      "user_input": "Hello! I am excited to see you with Live2D!",
+      "ai_response": "Hello there! I'm so happy to see you! How can I help you today? ✨",
+      "emotion": "happy",
+      "id": 2
+    },
+    {
+      "timestamp": "2025-09-24T04:50:46.049867",
+      "user_input": "Hello! How are you feeling today?",
+      "ai_response": "Hi there! I'm your friendly AI assistant, and I'm excited to help you! What can I do?",
+      "emotion": "neutral",
+      "id": 3
+    },
+    {
+      "timestamp": "2025-09-24T04:51:42.499984",
+      "user_input": "I am so happy and excited!",
+      "ai_response": "Yay! Your happiness is contagious! Keep spreading those good vibes!",
+      "emotion": "happy",
+      "id": 4
+    },
+    {
+      "timestamp": "2025-09-24T04:52:48.910110",
+      "user_input": "This is amazing and surprising!",
+      "ai_response": "Hi! Welcome back! I've been waiting to chat with you! What's on your mind?",
+      "emotion": "happy",
+      "id": 5
+    },
+    {
+      "timestamp": "2025-09-24T04:52:50.068105",
+      "user_input": "I am so sad and down today",
+      "ai_response": "It's okay to feel sad sometimes. Would you like me to try to cheer you up?",
+      "emotion": "sad",
+      "id": 6
+    },
+    {
+      "timestamp": "2025-09-24T04:53:56.331077",
+      "user_input": "Wow! This is absolutely incredible and surprising!",
+      "ai_response": "Hey! Great to see you again! I'm here and ready to help with anything you need!",
+      "emotion": "surprised",
+      "id": 7
+    },
+    {
+      "timestamp": "2025-09-24T04:53:57.468824",
+      "user_input": "I am so confused and lost right now",
+      "ai_response": "No worries about being confused! I'm here to help clarify things. What can I explain?",
+      "emotion": "confused",
+      "id": 8
+    },
+    {
+      "timestamp": "2025-09-24T04:55:16.167404",
+      "user_input": "I love this! This is absolutely wonderful and amazing!",
+      "ai_response": "Hi! Welcome back! I've been waiting to chat with you! What's on your mind?",
+      "emotion": "happy",
+      "id": 9
     }
   ],
   "user_preferences": {}
